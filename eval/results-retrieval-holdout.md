@@ -1,6 +1,6 @@
 # 검색 실험 결과 (확인용 세트, 튜닝에 쓰지 않음)
 
-- 실행: 2026-12-03 08:52 UTC · 청크 239개 (version b5e6c35e4e) · 임베딩 Xenova/multilingual-e5-small q8
+- 실행: 2026-12-03 09:16 UTC · 청크 239개 (version dcd31d9126) · 임베딩 Xenova/multilingual-e5-small q8
 - 질문 24개 (정답 청크가 있는 질문 18개) · 근거 약함 임계값 0.83
 - Hit@k·MRR은 정답 청크가 있는 질문만, 판단 정확도는 전체 질문 기준
 

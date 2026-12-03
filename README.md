@@ -2,7 +2,7 @@
 
 헬스 입문자가 **기구 사용법·자세·주의사항**과 **부위별·대체 운동**을 물으면, [MAPSCLE(맵슬) 도감](https://ai-agent-mainquest1-health.vercel.app) 자료로만 답하고 답마다 원문 출처를 보여 주는 브라우저 RAG 챗봇입니다.
 
-- 배포: https://jsseo0420.github.io/muscle-rag/
+- 배포: https://jsseo0420.github.io/mapscle-rag/
 - 기획: [PRD.md](PRD.md) · 청크 규칙: [docs/chunk-schema.md](docs/chunk-schema.md) · 평가: [eval/results.md](eval/results.md)
 
 ## 평가 문항별 근거 위치 (Main Quest 4)
@@ -44,7 +44,7 @@
 
 ## 처음 써 보기 (배포 주소)
 
-1. https://jsseo0420.github.io/muscle-rag/ 를 엽니다. 처음 한 번만 검색 모델(약 120MB)을 받고, 다음부터는 브라우저에 저장된 파일을 씁니다.
+1. https://jsseo0420.github.io/mapscle-rag/ 를 엽니다. 처음 한 번만 검색 모델(약 120MB)을 받고, 다음부터는 브라우저에 저장된 파일을 씁니다.
 2. 엔진을 설정하지 않으면 **근거만 보기** 모드로, 검색된 도감 내용과 출처를 그대로 보여 줍니다.
 3. AI 답변을 보려면 오른쪽 위 ⚙에서 엔진을 고릅니다.
    - **Gemini**: [Google AI Studio](https://aistudio.google.com/apikey)에서 받은 키를 넣습니다. 키는 그 브라우저의 localStorage에만 저장되고 Google로만 보냅니다.

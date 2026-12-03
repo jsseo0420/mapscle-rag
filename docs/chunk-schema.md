@@ -51,7 +51,7 @@ npm run data:embed      # 같은 임베딩 모델로 벡터 계산 → public/da
 | 형태 | 예 | 출처 URL |
 |---|---|---|
 | `mapscle:<slug>#<section>` | `mapscle:leg-press#cautions` | `https://ai-agent-mainquest1-health.vercel.app/equipment/<slug>` |
-| `fedb:<slug>#<section>` | `fedb:barbell-squat#steps` | 이 저장소가 만든 원문 페이지 `https://jsseo0420.github.io/muscle-rag/exercises/<slug>.html` (참고한 free-exercise-db 항목은 `referenceUrl`) |
+| `fedb:<slug>#<section>` | `fedb:barbell-squat#steps` | 이 저장소가 만든 원문 페이지 `https://jsseo0420.github.io/mapscle-rag/exercises/<slug>.html` (참고한 free-exercise-db 항목은 `referenceUrl`) |
 | `group:<groupId>#list` | `group:back#list` | `https://ai-agent-mainquest1-health.vercel.app/equipment?group=<groupId>` |
 
 - `slug`는 도감 규칙(소문자·하이픈)을 따른다. `fedb` slug: `barbell-squat`, `barbell-deadlift`, `pull-up`, `push-up`, `lunge`, `plank`.

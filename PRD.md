@@ -76,7 +76,7 @@
 | 자료 | 내용 | 라이선스 | 쓰는 법 | 출처 URL |
 |---|---|---|---|---|
 | MAPSCLE 도감 (`mainquest1-health/data/equipment.ts`, `muscles.ts`) | 운동 41개의 한국어 자세·주의사항·요령, 주동근·보조근, 부위 6·근육 15 | 본인 저작물 | 그대로 청크화 | `https://ai-agent-mainquest1-health.vercel.app/equipment/<slug>` |
-| free-exercise-db ([yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db)) | 도감에 없는 기본 운동 6개의 동작 정보 | Unlicense (퍼블릭 도메인) | **영어 원문을 넣지 않음.** 정보(주동근·동작 순서)만 참고해 도감 형식의 한국어 문장으로 새로 씀. 사진은 쓰지 않음. 품질이 고르지 않아(예: 데드리프트 주동근이 허리로만 표기) 도감 기준으로 고쳐 씀 | 이 앱이 만든 원문 페이지 `https://jsseo0420.github.io/muscle-rag/exercises/<slug>.html` (참고한 항목 `.../free-exercise-db/blob/main/exercises/<id>.json`은 "참고 자료" 링크로 따로 표시) |
+| free-exercise-db ([yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db)) | 도감에 없는 기본 운동 6개의 동작 정보 | Unlicense (퍼블릭 도메인) | **영어 원문을 넣지 않음.** 정보(주동근·동작 순서)만 참고해 도감 형식의 한국어 문장으로 새로 씀. 사진은 쓰지 않음. 품질이 고르지 않아(예: 데드리프트 주동근이 허리로만 표기) 도감 기준으로 고쳐 씀 | 이 앱이 만든 원문 페이지 `https://jsseo0420.github.io/mapscle-rag/exercises/<slug>.html` (참고한 항목 `.../free-exercise-db/blob/main/exercises/<id>.json`은 "참고 자료" 링크로 따로 표시) |
 | 파생 자료 (위 둘에서 계산) | 부위별 운동 목록, 운동별 대체 운동(같은 주동근 · 같은 동작 종류 우선 · 다른 기구) | 위와 같음 | 스크립트로 생성, 규칙은 문서화 | 부위: `.../equipment?group=<group>`, 대체: 원 운동 URL |
 
 - 쓰지 않는 자료: ACSM·NSCA 지침(저작권), 위키백과·wger(CC BY-SA 동일조건 부담), 개인 블로그·유튜브.
@@ -171,7 +171,7 @@ data/extra-exercises.ko.json (새로 쓴 6개) ┘                        │
 
 ## 9. 기술 구성
 
-- React + Vite + TypeScript, 정적 빌드 → GitHub Pages (`muscle-rag` 공개 저장소(https://github.com/jsseo0420/muscle-rag), GitHub Actions 배포)
+- React + Vite + TypeScript, 정적 빌드 → GitHub Pages (`mapscle-rag` 공개 저장소(https://github.com/jsseo0420/mapscle-rag), GitHub Actions 배포)
 - `@huggingface/transformers`(브라우저·Node 임베딩). 검색·BM25는 직접 구현
 - 엔진 어댑터 하나(`generate(prompt, {signal, onToken})`)로 Gemini·Ollama를 감싼다
 - 비밀값: 배포본에는 키가 없다. 평가 스크립트만 `.env.local`의 `GEMINI_API_KEY`를 읽는다(`.env.example`에 이름만)
