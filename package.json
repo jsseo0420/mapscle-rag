@@ -12,7 +12,9 @@
     "data:embed": "tsx scripts/embed.ts",
     "data": "npm run data:chunks && npm run data:embed",
     "eval:retrieval": "tsx eval/retrieval.ts",
-    "ask": "tsx scripts/ask.ts"
+    "ask": "tsx scripts/ask.ts",
+    "eval:answers": "tsx eval/answers.ts",
+    "eval:judge-check": "tsx eval/judge-check.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

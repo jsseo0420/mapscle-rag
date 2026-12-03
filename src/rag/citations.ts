@@ -46,5 +46,6 @@ export function checkCitations(text: string, sources: Source[]): CitationCheck {
 
 /** 모델이 "찾지 못했어요"로 스스로 거절했는지 */
 export function isModelRefusal(text: string): boolean {
-  return /찾지 못했어요|답할 수 없어요|도감에 없|다루지 않아요/.test(text) && text.length < 160;
+  // 인용 번호가 있으면 일부라도 근거로 답한 것(부분 답변)이므로 거절로 보지 않는다
+  return /찾지 못했어요|답할 수 없어요|도감에 없|다루지 않아요/.test(text) && !/\[\d+\]/.test(text) && text.length < 160;
 }
