@@ -11,7 +11,8 @@
     "data:chunks": "tsx scripts/build-chunks.ts",
     "data:embed": "tsx scripts/embed.ts",
     "data": "npm run data:chunks && npm run data:embed",
-    "eval:retrieval": "tsx eval/retrieval.ts"
+    "eval:retrieval": "tsx eval/retrieval.ts",
+    "ask": "tsx scripts/ask.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
