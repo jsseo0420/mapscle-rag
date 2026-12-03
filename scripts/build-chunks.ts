@@ -54,6 +54,23 @@ const exercises: Exercise[] = [
   ...extra.exercises.map((e: any) => ({ ...e, source: "fedb" as const, url: `${SITE_URL}/exercises/${e.slug}.html` })),
 ];
 
+// 동작 종류. 이름의 낱말로 정하고, 위에서부터 먼저 맞는 것을 쓴다 (예: "레그 프레스"는 프레스가 아니라 스쿼트류)
+const MOVEMENTS: [RegExp, string][] = [
+  [/백 익스텐션|데드리프트|힙 쓰러스트/, "힌지"],
+  [/레그 ?레이즈|크런치|플랭크/, "코어"],
+  [/카프/, "카프 레이즈"],
+  [/레그 프레스|스쿼트|런지/, "스쿼트"],
+  [/플라이|크로스오버/, "플라이"],
+  [/프레스|푸시업|딥스/, "프레스"],
+  [/로우|풀다운|풀업|페이스 풀/, "당기기"],
+  [/레이즈/, "레이즈"],
+  [/컬/, "컬"],
+  [/익스텐션|푸시다운/, "익스텐션"],
+  [/슈러그/, "슈러그"],
+  [/어브덕션|어덕션/, "다리 벌리기·모으기"],
+];
+const movementOf = (e: { nameKo: string }) => MOVEMENTS.find(([re]) => re.test(e.nameKo))?.[1] ?? "기타";
+
 const names = (ids: string[]) => ids.map((id) => muscleName.get(id) ?? id).join(", ");
 const groupsOf = (ids: string[]) => [...new Set(ids.map((id) => muscleGroup.get(id)!))];
 // 받침이 있으면 "을", 없으면 "를"
@@ -83,13 +100,15 @@ function push(e: Exercise, section: Section, body: string) {
 }
 
 // 대체 운동: 같은 주동근을 하나 이상 공유하는 다른 운동.
-// 첫 번째 주동근이 같으면 먼저, 같은 점수면 다른 기구 종류를 먼저 보여 준다(자리가 없을 때 바꾸기 쉽게).
+// 첫 번째 주동근이 같으면 먼저, 그다음 동작 종류(프레스/플라이/당기기…)가 같은 운동을 먼저(사용자 피드백 2026-12-03:
+// "케이블 크로스오버 대신이면 플라이 위주로"), 점수가 같으면 다른 기구 종류를 먼저 보여 준다(자리가 없을 때 바꾸기 쉽게).
 function alternativesOf(e: Exercise): Exercise[] {
   return exercises
     .filter((o) => o.slug !== e.slug && o.primaryMuscles.some((m) => e.primaryMuscles.includes(m)))
     .map((o) => {
       let score = o.primaryMuscles.filter((m) => e.primaryMuscles.includes(m)).length;
       if (o.primaryMuscles[0] === e.primaryMuscles[0]) score += 2;
+      if (movementOf(o) === movementOf(e)) score += 1.5;
       if (o.type !== e.type) score += 0.5;
       return { o, score };
     })
@@ -106,6 +125,7 @@ for (const e of exercises) {
     [
       `영어 이름: ${e.nameEn}`,
       `종류: ${typeName[e.type]}`,
+      `동작: ${movementOf(e)}`,
       `주동근(주로 쓰는 근육): ${names(e.primaryMuscles)}`,
       `보조근(함께 쓰는 근육): ${e.secondaryMuscles.length ? names(e.secondaryMuscles) : "없음"}`,
       `운동 부위: ${groups}`,
@@ -120,9 +140,9 @@ for (const e of exercises) {
     push(
       e,
       "alternatives",
-      `${e.nameKo} 대신 같은 주동근(${names(e.primaryMuscles)})을 쓰는 운동:\n` +
+      `${e.nameKo}(동작: ${movementOf(e)}) 대신 같은 주동근(${names(e.primaryMuscles)})을 쓰는 운동. 동작이 비슷한 운동이 먼저예요:\n` +
         alts
-          .map((o) => `- ${o.nameKo} (${typeName[o.type]}, 주동근: ${names(o.primaryMuscles)})`)
+          .map((o) => `- ${o.nameKo} (${typeName[o.type]}, 동작: ${movementOf(o)}, 주동근: ${names(o.primaryMuscles)})`)
           .join("\n"),
     );
   }

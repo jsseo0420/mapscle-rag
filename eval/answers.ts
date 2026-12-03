@@ -48,6 +48,10 @@ const CONFIGS: Config[] = [
   { name: "Gemini · 엄격 · v2", engine: "gemini", variant: "strict" },
   { name: "qwen3:4b · 엄격 · v2", engine: "ollama", model: "qwen3:4b-instruct", variant: "strict" },
   { name: "qwen3:14b · 엄격 · v2", engine: "ollama", model: "qwen3:14b", variant: "strict" },
+  // v3: 사람 피드백 반영 (대체 운동에 동작 종류, "없어요" 대신 같은 부위 대안 안내)
+  { name: "Gemini · 엄격 · v3", engine: "gemini", variant: "strict" },
+  { name: "qwen3:4b · 엄격 · v3", engine: "ollama", model: "qwen3:4b-instruct", variant: "strict" },
+  { name: "qwen3:14b · 엄격 · v3", engine: "ollama", model: "qwen3:14b", variant: "strict" },
 ];
 const configs = CONFIGS.filter((c) => !only || c.name.toLowerCase().includes(only.toLowerCase()));
 
