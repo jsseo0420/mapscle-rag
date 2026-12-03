@@ -108,7 +108,7 @@ export function AnswerView({
                 <ul className="mt-1 space-y-1 text-sm">
                   {r.refusal.nearest.map((n) => (
                     <li key={n.url + n.sectionKo}>
-                      <a href={sourceHref(n.url)} target="_blank" rel="noreferrer" className="text-accent-strong underline underline-offset-2">
+                      <a href={sourceHref(n.url)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-accent-strong underline underline-offset-2">
                         {n.title} · {n.sectionKo}
                       </a>
                     </li>
@@ -131,7 +131,7 @@ export function AnswerView({
           <div>
             <p className="text-sm text-sub">
               AI 답변 엔진이 연결되지 않아 검색된 근거를 그대로 보여 줘요.{" "}
-              <button type="button" onClick={onSettings} className="font-bold text-accent-strong underline underline-offset-2">
+              <button type="button" onClick={onSettings} className="inline-flex min-h-11 items-center font-bold text-accent-strong underline underline-offset-2">
                 엔진 설정하기
               </button>
             </p>
@@ -142,7 +142,7 @@ export function AnswerView({
                     <span className="text-accent-strong">[{s.n}]</span> {s.title} · {s.sectionKo}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap text-ink/90">{s.text.split("\n").slice(1).join("\n")}</p>
-                  <a href={sourceHref(s.url, s.section)} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-accent-strong underline underline-offset-2">
+                  <a href={sourceHref(s.url, s.section)} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center text-xs text-accent-strong underline underline-offset-2">
                     원문 보기 · {SOURCE_LABEL[s.source]}
                   </a>
                 </li>

@@ -72,7 +72,8 @@ export async function loadRag(onProgress: (p: LoadProgress) => void): Promise<Ra
     }
     // 모델 크기를 알기 전에는 예상 크기(약 120MB)를 더해 진행률이 먼저 100%가 되지 않게 한다
     if (!cached && !modelSeen && stage !== "ready") total += EXPECTED_MODEL_BYTES;
-    onProgress({ loaded, total, cached, stage });
+    // 압축 전송 등으로 받은 바이트가 예상보다 클 수 있어 100%를 넘지 않게 맞춘다
+    onProgress({ loaded: Math.min(loaded, total), total, cached, stage });
   };
 
   // 1) 임베딩 모델은 워커에서 받기 시작 (자료와 동시에)

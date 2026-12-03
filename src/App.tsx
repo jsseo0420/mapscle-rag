@@ -171,7 +171,7 @@ export default function App() {
             {needsEngine && (
               <p className="text-xs text-sub">
                 지금은 AI 답변 없이 근거만 보여 줘요.{" "}
-                <button type="button" onClick={() => setSettingsOpen(true)} className="font-bold text-accent-strong underline underline-offset-2">
+                <button type="button" onClick={() => setSettingsOpen(true)} className="inline-flex min-h-11 items-center font-bold text-accent-strong underline underline-offset-2">
                   Gemini 키나 Ollama 연결하기
                 </button>
               </p>
