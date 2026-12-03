@@ -33,6 +33,8 @@ export type AskOptions = {
   variant?: PromptVariant;
   signal?: AbortSignal;
   onToken?: (t: string) => void;
+  /** 검색이 끝나 근거가 정해지면 (생성 전에) 한 번 호출 */
+  onSearch?: (result: SearchResult, sources: Source[]) => void;
   dataDate?: string;
   now?: Date;
 };
@@ -48,9 +50,13 @@ export async function ask(
   const base = { question, search: result };
 
   const refusal = buildRefusal(result);
-  if (refusal) return { ...base, status: "refused", sources: [], refusal, text: "" };
+  if (refusal) {
+    opts.onSearch?.(result, []);
+    return { ...base, status: "refused", sources: [], refusal, text: "" };
+  }
 
   const prompt = buildPrompt(result, { variant: opts.variant, dataDate: opts.dataDate, now: opts.now });
+  opts.onSearch?.(result, prompt.sources);
   if (!engine) return { ...base, status: "evidence-only", sources: prompt.sources, prompt, text: "" };
 
   let streamed = "";

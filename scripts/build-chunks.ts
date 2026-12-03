@@ -162,7 +162,7 @@ for (const c of chunks) {
 mkdirSync("public/data", { recursive: true });
 writeFileSync(
   "public/data/chunks.json",
-  JSON.stringify({ builtAt: new Date().toISOString(), chunks }, null, 1) + "\n",
+  JSON.stringify({ builtAt: new Date().toISOString(), dataDate: mapscle.snapshotDate, chunks }, null, 1) + "\n",
 );
 const bySource = chunks.reduce<Record<string, number>>((a, c) => ((a[c.source] = (a[c.source] ?? 0) + 1), a), {});
 console.log(`청크 ${chunks.length}개`, bySource, `운동 ${exercises.length}개`);

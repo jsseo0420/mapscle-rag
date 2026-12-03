@@ -29,6 +29,8 @@ export type Chunk = {
 export type ChunkFile = {
   version: string;
   builtAt: string;
+  /** 도감 스냅샷 날짜 */
+  dataDate: string;
   model: string;
   dim: number;
   chunks: Chunk[];

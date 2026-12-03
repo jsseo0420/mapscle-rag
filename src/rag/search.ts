@@ -105,10 +105,14 @@ export function search(
     let boost = 0;
     if (opts.metadataBoost) {
       const a = analysis;
-      if (chunk.exercise && a.exercises.includes(chunk.exercise)) boost += 0.3;
-      if (a.sections.includes(chunk.section)) boost += 0.15;
+      const exerciseHit = !!chunk.exercise && a.exercises.includes(chunk.exercise);
+      const groupHit = !a.exercises.length && a.groups.some((g) => chunk.groups.includes(g));
+      const hasEntity = a.exercises.length > 0 || a.groups.length > 0;
+      if (exerciseHit) boost += 0.3;
+      // 섹션 가산점은 질문에서 찾은 운동·부위와 맞는 청크에만 준다 (다른 부위 목록이 끼어들지 않게)
+      if (a.sections.includes(chunk.section) && (!hasEntity || exerciseHit || groupHit)) boost += 0.15;
       // 운동을 특정하지 않은 부위 질문이면 그 부위 청크를 조금 올린다
-      if (!a.exercises.length && a.groups.some((g) => chunk.groups.includes(g))) boost += 0.1;
+      if (groupHit) boost += 0.1;
     }
     return { chunk, cos: cos[i], bm25: bm[i], cosN: cosN[i], bm25N: bmN[i], boost, score: base + boost };
   });

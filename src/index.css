@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* MAPSCLE 테마 토큰 (mainquest1-health/app/globals.css 와 같은 값) */
+@theme {
+  --color-accent: #ff4d2e;
+  --color-accent-hover: #ff6a4f;
+  --color-on-accent: #131313;
+  --color-accent-strong: #c93014;
+  --color-accent-soft: #ffb8a8;
+  --color-accent-bg: #fff0ec;
+  --color-night: #131313;
+  --color-night-2: #1f1f1f;
+  --color-night-line: #2e2e2e;
+  --color-night-sub: #9a9a9a;
+  --color-ink: #1c1b1a;
+  --color-sub: #6b6763;
+  --color-line: #e7e5e2;
+  --color-surface: #f6f5f3;
+  /* 판정 배지 */
+  --color-ok: #1f7a4d;
+  --color-ok-bg: #e8f5ee;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fff4dc;
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    -apple-system, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 1px;
+  color: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
