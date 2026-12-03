@@ -24,6 +24,8 @@ export type Chunk = {
   /** 도감 부위 ID */
   groups: string[];
   equipmentType?: EquipmentType;
+  /** 참고한 외부 자료 (새로 쓴 운동만). 원문(url)과 구분해 보여 준다 */
+  referenceUrl?: string;
 };
 
 export type ChunkFile = {

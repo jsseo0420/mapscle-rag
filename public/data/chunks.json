@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-03T06:04:22.369Z",
+ "builtAt": "2026-12-03T06:17:01.170Z",
  "dataDate": "2026-12-03",
  "chunks": [
   {
@@ -3953,7 +3953,7 @@
   },
   {
    "id": "fedb:barbell-squat#overview",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-squat.html",
    "title": "바벨 스쿼트",
    "section": "overview",
    "sectionKo": "개요",
@@ -3971,11 +3971,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
   },
   {
    "id": "fedb:barbell-squat#steps",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-squat.html",
    "title": "바벨 스쿼트",
    "section": "steps",
    "sectionKo": "운동 자세",
@@ -3993,11 +3994,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
   },
   {
    "id": "fedb:barbell-squat#cautions",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-squat.html",
    "title": "바벨 스쿼트",
    "section": "cautions",
    "sectionKo": "주의사항",
@@ -4015,11 +4017,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
   },
   {
    "id": "fedb:barbell-squat#tips",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-squat.html",
    "title": "바벨 스쿼트",
    "section": "tips",
    "sectionKo": "요령",
@@ -4037,11 +4040,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
   },
   {
    "id": "fedb:barbell-squat#alternatives",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-squat.html",
    "title": "바벨 스쿼트",
    "section": "alternatives",
    "sectionKo": "대체 운동",
@@ -4059,11 +4063,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
   },
   {
    "id": "fedb:barbell-deadlift#overview",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-deadlift.html",
    "title": "바벨 데드리프트",
    "section": "overview",
    "sectionKo": "개요",
@@ -4083,11 +4088,12 @@
     "legs",
     "back"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json"
   },
   {
    "id": "fedb:barbell-deadlift#steps",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-deadlift.html",
    "title": "바벨 데드리프트",
    "section": "steps",
    "sectionKo": "운동 자세",
@@ -4107,11 +4113,12 @@
     "legs",
     "back"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json"
   },
   {
    "id": "fedb:barbell-deadlift#cautions",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-deadlift.html",
    "title": "바벨 데드리프트",
    "section": "cautions",
    "sectionKo": "주의사항",
@@ -4131,11 +4138,12 @@
     "legs",
     "back"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json"
   },
   {
    "id": "fedb:barbell-deadlift#tips",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-deadlift.html",
    "title": "바벨 데드리프트",
    "section": "tips",
    "sectionKo": "요령",
@@ -4155,11 +4163,12 @@
     "legs",
     "back"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json"
   },
   {
    "id": "fedb:barbell-deadlift#alternatives",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/barbell-deadlift.html",
    "title": "바벨 데드리프트",
    "section": "alternatives",
    "sectionKo": "대체 운동",
@@ -4179,11 +4188,12 @@
     "legs",
     "back"
    ],
-   "equipmentType": "free-weight"
+   "equipmentType": "free-weight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Deadlift.json"
   },
   {
    "id": "fedb:pull-up#overview",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/pull-up.html",
    "title": "풀업 (턱걸이)",
    "section": "overview",
    "sectionKo": "개요",
@@ -4200,11 +4210,12 @@
    "groups": [
     "back"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json"
   },
   {
    "id": "fedb:pull-up#steps",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/pull-up.html",
    "title": "풀업 (턱걸이)",
    "section": "steps",
    "sectionKo": "운동 자세",
@@ -4221,11 +4232,12 @@
    "groups": [
     "back"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json"
   },
   {
    "id": "fedb:pull-up#cautions",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/pull-up.html",
    "title": "풀업 (턱걸이)",
    "section": "cautions",
    "sectionKo": "주의사항",
@@ -4242,11 +4254,12 @@
    "groups": [
     "back"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json"
   },
   {
    "id": "fedb:pull-up#tips",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/pull-up.html",
    "title": "풀업 (턱걸이)",
    "section": "tips",
    "sectionKo": "요령",
@@ -4263,11 +4276,12 @@
    "groups": [
     "back"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json"
   },
   {
    "id": "fedb:pull-up#alternatives",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/pull-up.html",
    "title": "풀업 (턱걸이)",
    "section": "alternatives",
    "sectionKo": "대체 운동",
@@ -4284,11 +4298,12 @@
    "groups": [
     "back"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pullups.json"
   },
   {
    "id": "fedb:push-up#overview",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/push-up.html",
    "title": "푸시업 (팔굽혀펴기)",
    "section": "overview",
    "sectionKo": "개요",
@@ -4305,11 +4320,12 @@
    "groups": [
     "chest"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json"
   },
   {
    "id": "fedb:push-up#steps",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/push-up.html",
    "title": "푸시업 (팔굽혀펴기)",
    "section": "steps",
    "sectionKo": "운동 자세",
@@ -4326,11 +4342,12 @@
    "groups": [
     "chest"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json"
   },
   {
    "id": "fedb:push-up#cautions",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/push-up.html",
    "title": "푸시업 (팔굽혀펴기)",
    "section": "cautions",
    "sectionKo": "주의사항",
@@ -4347,11 +4364,12 @@
    "groups": [
     "chest"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json"
   },
   {
    "id": "fedb:push-up#tips",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/push-up.html",
    "title": "푸시업 (팔굽혀펴기)",
    "section": "tips",
    "sectionKo": "요령",
@@ -4368,11 +4386,12 @@
    "groups": [
     "chest"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json"
   },
   {
    "id": "fedb:push-up#alternatives",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/push-up.html",
    "title": "푸시업 (팔굽혀펴기)",
    "section": "alternatives",
    "sectionKo": "대체 운동",
@@ -4389,11 +4408,12 @@
    "groups": [
     "chest"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json"
   },
   {
    "id": "fedb:lunge#overview",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/lunge.html",
    "title": "런지",
    "section": "overview",
    "sectionKo": "개요",
@@ -4410,11 +4430,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json"
   },
   {
    "id": "fedb:lunge#steps",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/lunge.html",
    "title": "런지",
    "section": "steps",
    "sectionKo": "운동 자세",
@@ -4431,11 +4452,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json"
   },
   {
    "id": "fedb:lunge#cautions",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/lunge.html",
    "title": "런지",
    "section": "cautions",
    "sectionKo": "주의사항",
@@ -4452,11 +4474,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json"
   },
   {
    "id": "fedb:lunge#tips",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/lunge.html",
    "title": "런지",
    "section": "tips",
    "sectionKo": "요령",
@@ -4473,11 +4496,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json"
   },
   {
    "id": "fedb:lunge#alternatives",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/lunge.html",
    "title": "런지",
    "section": "alternatives",
    "sectionKo": "대체 운동",
@@ -4494,11 +4518,12 @@
    "groups": [
     "legs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Walking_Lunge.json"
   },
   {
    "id": "fedb:plank#overview",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/plank.html",
    "title": "플랭크",
    "section": "overview",
    "sectionKo": "개요",
@@ -4515,11 +4540,12 @@
    "groups": [
     "abs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json"
   },
   {
    "id": "fedb:plank#steps",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/plank.html",
    "title": "플랭크",
    "section": "steps",
    "sectionKo": "운동 자세",
@@ -4536,11 +4562,12 @@
    "groups": [
     "abs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json"
   },
   {
    "id": "fedb:plank#cautions",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/plank.html",
    "title": "플랭크",
    "section": "cautions",
    "sectionKo": "주의사항",
@@ -4557,11 +4584,12 @@
    "groups": [
     "abs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json"
   },
   {
    "id": "fedb:plank#tips",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/plank.html",
    "title": "플랭크",
    "section": "tips",
    "sectionKo": "요령",
@@ -4578,11 +4606,12 @@
    "groups": [
     "abs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json"
   },
   {
    "id": "fedb:plank#alternatives",
-   "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+   "url": "https://jsseo0420.github.io/muscle-rag/exercises/plank.html",
    "title": "플랭크",
    "section": "alternatives",
    "sectionKo": "대체 운동",
@@ -4599,7 +4628,8 @@
    "groups": [
     "abs"
    ],
-   "equipmentType": "bodyweight"
+   "equipmentType": "bodyweight",
+   "referenceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json"
   },
   {
    "id": "group:chest#list",
@@ -4707,7 +4737,7 @@
    ]
   }
  ],
- "version": "ad95a6480b",
+ "version": "daabd27d30",
  "model": "Xenova/multilingual-e5-small",
  "dtype": "q8",
  "dim": 384

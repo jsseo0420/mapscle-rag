@@ -44,13 +44,14 @@ npm run data:embed      # 같은 임베딩 모델로 벡터 계산 → public/da
 | `muscles` | 관련 근육 ID(주동근 + 보조근). 도감 15개 근육 ID만 쓴다 |
 | `groups` | 부위 ID. 운동 청크는 **주동근 기준**이라 "등 운동" 필터가 보조근으로 흐려지지 않는다 |
 | `equipmentType` | `machine` / `free-weight` / `bodyweight` |
+| `referenceUrl` | (새로 쓴 운동만) 참고한 free-exercise-db 항목. 근거 보기에서 "참고 자료" 링크로 원문과 따로 보여 준다 |
 
 ## ID 규칙: `<source>:<key>#<section>`
 
 | 형태 | 예 | 출처 URL |
 |---|---|---|
 | `mapscle:<slug>#<section>` | `mapscle:leg-press#cautions` | `https://ai-agent-mainquest1-health.vercel.app/equipment/<slug>` |
-| `fedb:<slug>#<section>` | `fedb:barbell-squat#steps` | 참고한 free-exercise-db 항목 (`.../exercises/<id>.json`) |
+| `fedb:<slug>#<section>` | `fedb:barbell-squat#steps` | 이 저장소가 만든 원문 페이지 `https://jsseo0420.github.io/muscle-rag/exercises/<slug>.html` (참고한 free-exercise-db 항목은 `referenceUrl`) |
 | `group:<groupId>#list` | `group:back#list` | `https://ai-agent-mainquest1-health.vercel.app/equipment?group=<groupId>` |
 
 - `slug`는 도감 규칙(소문자·하이픈)을 따른다. `fedb` slug: `barbell-squat`, `barbell-deadlift`, `pull-up`, `push-up`, `lunge`, `plank`.
@@ -77,4 +78,4 @@ npm run data:embed      # 같은 임베딩 모델로 벡터 계산 → public/da
 
 ## 새로 쓴 6개 운동 (`data/extra-exercises.ko.json`)
 
-free-exercise-db(Unlicense)의 **정보**(주동근·동작 순서)만 참고해 도감 문체로 새로 썼다. 영어 원문 문장과 사진은 넣지 않았다. 원 자료의 근육 분류는 도감 15개 근육으로 바꿨고, 원 자료에서 어색한 부분은 도감 기준으로 고쳤다(예: 데드리프트 주동근을 "허리"만이 아니라 둔근·햄스트링·척추기립근으로).
+free-exercise-db(Unlicense)의 **정보**(주동근·동작 순서)만 참고해 도감 문체로 새로 썼다. 영어 원문 문장과 사진은 넣지 않았다. `npm run data:chunks`가 운동마다 원문 페이지(`public/exercises/<slug>.html`, 개요·자세·요령·주의사항·대체 운동 + 출처)를 함께 만들고, 청크 `url`은 이 페이지의 섹션 앵커로 연결된다. MAPSCLE 도감에 이 운동들이 추가되면 `url`만 도감 주소로 바꾸면 된다. 원 자료의 근육 분류는 도감 15개 근육으로 바꿨고, 원 자료에서 어색한 부분은 도감 기준으로 고쳤다(예: 데드리프트 주동근을 "허리"만이 아니라 둔근·햄스트링·척추기립근으로).

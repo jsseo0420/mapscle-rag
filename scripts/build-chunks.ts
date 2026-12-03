@@ -1,7 +1,9 @@
 // 도감 스냅샷 + 새로 쓴 운동 6개 → 사실 단위 청크(public/data/chunks.json)
 // 규칙은 docs/chunk-schema.md 참고.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { SITE_URL } from "../src/rag/config.ts";
 import type { Chunk, EquipmentType, Section } from "../src/rag/types.ts";
+import { renderExercisePage } from "./lib/exercise-page.ts";
 
 type Exercise = {
   slug: string;
@@ -48,7 +50,8 @@ const exercises: Exercise[] = [
     source: "mapscle" as const,
     url: `${BASE}/equipment/${e.slug}`,
   })),
-  ...extra.exercises.map((e: any) => ({ ...e, source: "fedb" as const, url: e.reference.url })),
+  // 새로 쓴 운동의 원문은 이 저장소가 만든 페이지다. 참고한 free-exercise-db 항목은 referenceUrl로 남긴다
+  ...extra.exercises.map((e: any) => ({ ...e, source: "fedb" as const, url: `${SITE_URL}/exercises/${e.slug}.html` })),
 ];
 
 const names = (ids: string[]) => ids.map((id) => muscleName.get(id) ?? id).join(", ");
@@ -75,6 +78,7 @@ function push(e: Exercise, section: Section, body: string) {
     // 부위 필터는 주동근 기준
     groups: groupsOf(e.primaryMuscles),
     equipmentType: e.type,
+    ...(e.reference ? { referenceUrl: e.reference.url } : {}),
   });
 }
 
@@ -157,6 +161,23 @@ const ids = new Set<string>();
 for (const c of chunks) {
   if (ids.has(c.id)) throw new Error(`중복 ID: ${c.id}`);
   ids.add(c.id);
+}
+
+// 새로 쓴 운동 원문 페이지
+mkdirSync("public/exercises", { recursive: true });
+for (const e of exercises.filter((x) => x.source === "fedb")) {
+  writeFileSync(
+    `public/exercises/${e.slug}.html`,
+    renderExercisePage({
+      ...e,
+      typeKo: typeName[e.type],
+      primaryKo: names(e.primaryMuscles),
+      secondaryKo: e.secondaryMuscles.length ? names(e.secondaryMuscles) : "없음",
+      groupsKo: groupsOf(e.primaryMuscles).map((g) => groupName.get(g)).join(", "),
+      alternatives: alternativesOf(e).map((o) => ({ name: o.nameKo, url: o.url, type: typeName[o.type] })),
+      dataDate: mapscle.snapshotDate,
+    }),
+  );
 }
 
 mkdirSync("public/data", { recursive: true });

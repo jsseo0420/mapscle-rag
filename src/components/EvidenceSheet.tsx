@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { sourceHref } from "../app/links";
 import type { Turn } from "../app/turn";
 import { Sheet } from "./Sheet";
 
@@ -113,9 +114,16 @@ export function EvidenceSheet({ turn, focus, onClose }: { turn: Turn | null; foc
                     <p className="mt-2 break-all text-xs text-sub">
                       {src.id} · {src.license}
                     </p>
-                    <a href={src.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center font-bold text-accent-strong underline underline-offset-2">
-                      원문 보기 ↗
-                    </a>
+                    <div className="mt-1 flex flex-wrap gap-x-4">
+                      <a href={sourceHref(src.url, src.section)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-accent-strong underline underline-offset-2">
+                        원문 보기 ↗
+                      </a>
+                      {src.referenceUrl && (
+                        <a href={src.referenceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sub underline underline-offset-2">
+                          참고 자료(free-exercise-db) ↗
+                        </a>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ol>

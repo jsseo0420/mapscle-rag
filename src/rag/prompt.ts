@@ -10,8 +10,10 @@ export type Source = {
   id: string;
   url: string;
   title: string;
+  section: Chunk["section"];
   sectionKo: string;
   source: Chunk["source"];
+  referenceUrl?: string;
   license: string;
   text: string;
   score: number;
@@ -41,8 +43,10 @@ export function buildPrompt(
     id: s.chunk.id,
     url: s.chunk.url,
     title: s.chunk.title,
+    section: s.chunk.section,
     sectionKo: s.chunk.sectionKo,
     source: s.chunk.source,
+    referenceUrl: s.chunk.referenceUrl,
     license: s.chunk.license,
     text: s.chunk.text,
     score: s.score,

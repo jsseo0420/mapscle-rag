@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { sourceHref } from "../app/links";
 import { weakEvidence, type Turn } from "../app/turn";
 import { splitCitations } from "../rag/citations";
 import type { Source } from "../rag/prompt";
@@ -107,7 +108,7 @@ export function AnswerView({
                 <ul className="mt-1 space-y-1 text-sm">
                   {r.refusal.nearest.map((n) => (
                     <li key={n.url + n.sectionKo}>
-                      <a href={n.url} target="_blank" rel="noreferrer" className="text-accent-strong underline underline-offset-2">
+                      <a href={sourceHref(n.url)} target="_blank" rel="noreferrer" className="text-accent-strong underline underline-offset-2">
                         {n.title} · {n.sectionKo}
                       </a>
                     </li>
@@ -141,7 +142,7 @@ export function AnswerView({
                     <span className="text-accent-strong">[{s.n}]</span> {s.title} · {s.sectionKo}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap text-ink/90">{s.text.split("\n").slice(1).join("\n")}</p>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-accent-strong underline underline-offset-2">
+                  <a href={sourceHref(s.url, s.section)} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-accent-strong underline underline-offset-2">
                     원문 보기 · {SOURCE_LABEL[s.source]}
                   </a>
                 </li>
