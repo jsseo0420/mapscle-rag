@@ -5,6 +5,22 @@
 - 배포: https://jsseo0420.github.io/muscle-rag/
 - 기획: [PRD.md](PRD.md) · 청크 규칙: [docs/chunk-schema.md](docs/chunk-schema.md) · 평가: [eval/results.md](eval/results.md)
 
+## 평가 문항별 근거 위치 (Main Quest 4)
+
+| 평가 문항 | 충족 내용 | 근거 위치 |
+|---|---|---|
+| **1. 자기 도메인 RAG 챗봇 기획** | 문제 정의, 타겟 유저, 근거 자료 계획(자료·라이선스·처리 흐름), PRD 질문 ①~⑧, 비목표, 수용 기준 | [PRD.md](PRD.md) 0~4장, 10~11장 |
+| **2. 근거 자료 수집·벡터스토어** | 출처 URL이 붙은 사실 단위 청크 239개, ID 규칙(`mapscle:lat-pulldown#steps`), multilingual-e5-small로 미리 계산한 정적 벡터, 브라우저에서 질문 임베딩, 첫 방문 진행률·캐시 | [docs/chunk-schema.md](docs/chunk-schema.md), [public/data/](public/data/), [scripts/build-chunks.ts](scripts/build-chunks.ts), [scripts/embed.ts](scripts/embed.ts) |
+| **3. RAG 파이프라인** | 검색(코사인 + BM25 하이브리드) → 프롬프트 조립(청크 ID·URL·섹션 보존, 날짜 규칙) → 스트리밍 생성(멈추기) → 출처 칩·근거 보기 | [src/rag/search.ts](src/rag/search.ts), [prompt.ts](src/rag/prompt.ts), [engines.ts](src/rag/engines.ts), [pipeline.ts](src/rag/pipeline.ts) |
+| └ 약한 근거 규칙 | 근거 약함 임계값, 범위 밖·통증·도감에 없는 운동·도감과 다른 기구는 LLM 호출 없이 안내 카드, "근거 약함·인용 없음" 경고 배지 | [src/rag/search.ts](src/rag/search.ts), [refusal.ts](src/rag/refusal.ts), [PRD.md](PRD.md) 5장 |
+| **4. 답변 품질 판정·실험** | LLM-as-a-Judge(근거성과 자연스러움을 따로) + 규칙 판정(인용 유효성), 판정자 검증(근거 없는 문장 20개 심어 20/20 검출), 사람 피드백(👍👎·별점·메모)을 앱의 "기록" 화면에서 자동 판정과 나란히 보기·JSON 내보내기 | [src/rag/judge.ts](src/rag/judge.ts), [src/app/history.ts](src/app/history.ts), [eval/results.md](eval/results.md) 4·7절 |
+| └ 루브릭·세팅별 성능 표 | 자기 루브릭, 검색 세팅 표(벡터/BM25/하이브리드 α·k·쿼리 확장), 엔진 × 프롬프트 9개 세팅 표, 실패 답변의 원인 단계 정리 | [eval/rubric.md](eval/rubric.md), [eval/results.md](eval/results.md) 1~5절 |
+| **5. 배포·새로운 시도** | GitHub Pages 배포, 배포 주소에서 수용 기준 A1~A7 재확인 | 배포 주소(위), [eval/acceptance.md](eval/acceptance.md) |
+| └ 확장 | Gemini vs Ollama(qwen3 4b·14b) 비교, 쿼리 확장·메타데이터 가산점, 근거 모달·검색 단계 공개·경고 배지, 모바일 반응형·첫 방문 다운로드 안내, 피드백으로 개선하는 사이클 2회(v1 → v2 → v3) | [eval/results.md](eval/results.md) 3·6·8절 |
+
+- 엔진 비교는 평가 세트로 엔진별 성능을 나란히 잰 표로 했다. 앱 화면은 설정에서 엔진을 바꿔 쓰는 방식이다.
+- 사람 피드백은 배포 사이트에서 받은 5건이라 표본이 작아, 일치율 대신 사례 분석과 개선 사이클로 연결했다.
+
 ## 어떻게 동작하나요
 
 ```
