@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadRag, type LoadProgress, type Rag } from "./app/loader";
-import { engineFrom, engineLabel, useSettings } from "./app/settings";
+import { patchRecord, saveRecord } from "./app/history";
+import { engineFrom, engineLabel, judgeEngineFrom, useSettings, type Settings } from "./app/settings";
 import type { Turn } from "./app/turn";
 import { AnswerView } from "./components/AnswerView";
 import { DownloadCard } from "./components/DownloadCard";
 import { EvidenceSheet } from "./components/EvidenceSheet";
+import { HistorySheet } from "./components/HistorySheet";
 import { SettingsSheet } from "./components/SettingsSheet";
+import { FeedbackBar, JudgeBadges } from "./components/Verdict";
+import { judge } from "./rag/judge";
+import type { AskResult } from "./rag/pipeline";
 import { ask } from "./rag/pipeline";
 import { EXAMPLE_QUESTIONS } from "./rag/refusal";
 import { DEFAULT_SEARCH } from "./rag/search";
@@ -18,6 +23,7 @@ export default function App() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [evidence, setEvidence] = useState<{ turn: Turn; focus: number | null } | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -39,6 +45,30 @@ export default function App() {
 
   const patchTurn = (id: string, p: Partial<Turn> | ((t: Turn) => Partial<Turn>)) =>
     setTurns((ts) => ts.map((t) => (t.id === id ? { ...t, ...(typeof p === "function" ? p(t) : p) } : t)));
+
+  /** 기록에 남기고, 설정이 켜져 있으면 자동 판정을 돌린다 (답변과 별개로 진행) */
+  function record(id: string, r: AskResult, s: Settings) {
+    if (r.status === "evidence-only") return;
+    const judgeEngine = s.judge ? judgeEngineFrom(s) : null;
+    const willJudge = r.status === "refused" || (r.status === "answered" && !!judgeEngine);
+    saveRecord({
+      id,
+      createdAt: Date.now(),
+      question: r.question,
+      status: r.status,
+      engine: engineLabel(s),
+      model: r.model,
+      ms: r.ms,
+      answer: r.status === "refused" && r.refusal ? `${r.refusal.title}. ${r.refusal.message}` : r.text,
+      decision: r.search.decision.kind + ("reason" in r.search.decision ? `/${r.search.decision.reason}` : ""),
+      sources: r.sources.map(({ n, id, url, title, sectionKo }) => ({ n, id, url, title, sectionKo })),
+      citations: r.citations,
+      settings: { k: s.k, alpha: s.alpha, variant: s.variant },
+      judge: willJudge ? { status: "pending" } : undefined,
+    });
+    if (willJudge)
+      judge(judgeEngine, r).then((j) => patchRecord(id, { judge: j ?? undefined }));
+  }
 
   async function send(question: string) {
     const q = question.trim();
@@ -64,6 +94,7 @@ export default function App() {
         onToken: (t) => patchTurn(id, (cur) => ({ text: cur.text + t })),
       });
       patchTurn(id, { phase: "done", result, text: result.text, sources: result.sources, search: result.search });
+      record(id, result, settings);
     } catch (e) {
       patchTurn(id, (cur) => ({
         phase: "done",
@@ -91,12 +122,19 @@ export default function App() {
         </div>
         <button
           type="button"
+          onClick={() => setHistoryOpen(true)}
+          className="flex h-11 items-center rounded-full bg-night-2 px-3 text-xs"
+        >
+          기록
+        </button>
+        <button
+          type="button"
           onClick={() => setSettingsOpen(true)}
           className="flex h-11 items-center gap-1 rounded-full bg-night-2 px-3 text-xs"
           aria-label={`답변 엔진: ${engineLabel(settings)}. 설정 열기`}
         >
           <span className={`h-2 w-2 rounded-full ${needsEngine ? "bg-night-sub" : "bg-accent"}`} />
-          <span className="max-w-[7.5rem] truncate">{engineLabel(settings)}</span>
+          <span className="max-w-[4.5rem] truncate sm:max-w-[7.5rem]">{engineLabel(settings)}</span>
           <span aria-hidden>⚙</span>
         </button>
       </header>
@@ -149,6 +187,14 @@ export default function App() {
             onEvidence={(turn) => setEvidence({ turn, focus: null })}
             onExample={send}
             onSettings={() => setSettingsOpen(true)}
+            footer={
+              t.result && t.result.status !== "evidence-only" ? (
+                <>
+                  <JudgeBadges id={t.id} />
+                  <FeedbackBar id={t.id} />
+                </>
+              ) : undefined
+            }
           />
         ))}
         <div ref={bottomRef} />
@@ -196,6 +242,7 @@ export default function App() {
       </form>
 
       <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} settings={settings} update={update} />
+      <HistorySheet open={historyOpen} onClose={() => setHistoryOpen(false)} />
       <EvidenceSheet turn={evidence?.turn ?? null} focus={evidence?.focus ?? null} onClose={() => setEvidence(null)} />
     </div>
   );

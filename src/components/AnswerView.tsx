@@ -172,10 +172,10 @@ export function AnswerView({
         {turn.phase === "done" && (
           <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
             {warn && <span className="rounded-full bg-warn-bg px-2 py-1 font-bold text-warn">⚠ {warn}</span>}
-            {footer}
-            <button type="button" onClick={() => onEvidence(turn)} className="ml-auto min-h-11 px-2 font-bold text-sub underline underline-offset-2">
+            <button type="button" onClick={() => onEvidence(turn)} className="order-1 ml-auto min-h-11 px-2 font-bold text-sub underline underline-offset-2">
               근거 보기
             </button>
+            {footer}
           </div>
         )}
       </div>

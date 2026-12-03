@@ -1,7 +1,7 @@
 // 설정 저장소. 모든 값은 이 브라우저의 localStorage에만 저장한다(서버로 보내지 않음).
 // 화면 컴포넌트는 localStorage를 직접 만지지 않고 이 파일의 함수만 쓴다.
 import { useCallback, useState } from "react";
-import { createGemini, createOllama, OLLAMA_DEFAULT, type Engine } from "../rag/engines";
+import { createGemini, createOllama, GEMINI_MODELS, OLLAMA_DEFAULT, type Engine } from "../rag/engines";
 import type { PromptVariant } from "../rag/prompt";
 import { DEFAULT_SEARCH } from "../rag/search";
 
@@ -71,4 +71,12 @@ export function engineLabel(s: Settings): string {
   if (s.engine === "gemini") return s.geminiKey.trim() ? "Gemini" : "Gemini (키 없음)";
   if (s.engine === "ollama") return `Ollama · ${s.ollamaModel}`;
   return "근거만 보기";
+}
+
+/** 판정용 엔진. Gemini는 무료 한도를 아끼려고 가벼운 모델을 먼저 쓴다 */
+export function judgeEngineFrom(s: Settings): Engine | null {
+  if (s.engine === "gemini" && s.geminiKey.trim())
+    return createGemini(s.geminiKey.trim(), [GEMINI_MODELS.fallback, GEMINI_MODELS.primary]);
+  if (s.engine === "ollama") return createOllama(s.ollamaUrl, s.ollamaModel);
+  return null;
 }
