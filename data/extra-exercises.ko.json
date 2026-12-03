@@ -2,6 +2,7 @@
   "note": "도감에 없는 기본 운동 6개. free-exercise-db(Unlicense)의 정보(주동근·동작 순서)만 참고해 MAPSCLE 도감 형식에 맞춰 한국어로 새로 썼다. 영어 원문 문장과 사진은 쓰지 않았다. 근육은 도감 15개 근육 ID로 맞췄다.",
   "referenceRepo": "https://github.com/yuhonas/free-exercise-db",
   "license": "참고 자료: Unlicense(퍼블릭 도메인). 본문: MAPSCLE RAG 저장소에서 새로 작성",
+  "reviewed": "2026-12-03 사용자(MAPSCLE 운영자)가 원문 페이지 6개를 읽고 수정 없이 승인",
   "exercises": [
     {
       "slug": "barbell-squat",
