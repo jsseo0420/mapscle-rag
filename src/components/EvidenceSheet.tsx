@@ -22,6 +22,7 @@ const REASON_KO: Record<string, string> = {
   "out-of-scope": "도감 범위 밖",
   "not-found": "도감에 없는 운동",
   weak: "근거 약함",
+  variant: "도감과 다른 기구",
 };
 
 /** 근거 보기 (F2): 검색 단계와 근거 원문, 원문 링크 */

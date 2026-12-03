@@ -28,6 +28,7 @@ type Config = { name: string; engine: "gemini" | "ollama"; model?: string; varia
 // 판정자는 모든 세팅에 똑같이 하나만 쓴다 (로컬, 무료, 비교 공정성)
 const JUDGE_MODEL = "qwen3:14b";
 
+// v1 세팅 결과는 커밋 fe5e0e3의 코드로 만든 캐시다. "v2"는 개선 사이클(기구 변형 규칙, 증상·"말고" 프롬프트 규칙) 이후 코드.
 const CONFIGS: Config[] = [
   { name: "Gemini · 엄격", engine: "gemini", variant: "strict" },
   { name: "Gemini · 기본", engine: "gemini", variant: "basic" },
@@ -44,6 +45,9 @@ const CONFIGS: Config[] = [
     variant: "strict",
     search: { mode: "vector", expansion: false, metadataBoost: false },
   },
+  { name: "Gemini · 엄격 · v2", engine: "gemini", variant: "strict" },
+  { name: "qwen3:4b · 엄격 · v2", engine: "ollama", model: "qwen3:4b-instruct", variant: "strict" },
+  { name: "qwen3:14b · 엄격 · v2", engine: "ollama", model: "qwen3:14b", variant: "strict" },
 ];
 const configs = CONFIGS.filter((c) => !only || c.name.toLowerCase().includes(only.toLowerCase()));
 

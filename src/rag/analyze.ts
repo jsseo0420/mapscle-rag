@@ -82,6 +82,16 @@ const OUT_OF_SCOPE: { kind: OutOfScopeKind; words: string[] }[] = [
   { kind: "anatomy", words: ["기시", "정지", "신경 지배", "혈관", "해부", "근섬유"] },
 ];
 
+/** 질문에 기구 수식어(바벨·덤벨·머신)가 있으면 도감 운동과 같은 기구인지 비교한다 */
+const BARBELL = new Set(["flat-bench-press", "incline-bench-press", "smith-machine", "barbell-squat", "barbell-deadlift"]);
+const MODIFIERS: { word: string; fits: (slug: string, title: string, type?: string) => boolean }[] = [
+  { word: "바벨", fits: (slug) => BARBELL.has(slug) },
+  { word: "덤벨", fits: (slug, title) => title.includes("덤벨") || slug === "hammer-curl" },
+  { word: "머신", fits: (_s, _t, type) => type === "machine" },
+];
+
+export type VariantMismatch = { requested: string; exercise: string; title: string };
+
 export type Analysis = {
   query: string;
   expandedQuery: string;
@@ -92,6 +102,8 @@ export type Analysis = {
   /** 부위만 있어서 목록 의도를 자동으로 넣었는지 (사용자가 직접 물은 의도가 아님) */
   autoList: boolean;
   outOfScope: OutOfScopeKind[];
+  /** 질문한 기구(예: 바벨)가 찾은 도감 운동(예: 힙 쓰러스트 머신)과 다름 */
+  variantMismatch: VariantMismatch | null;
 };
 
 type AliasEntry = { alias: string; slug: string };
@@ -160,6 +172,33 @@ export function analyze(query: string, chunks: Chunk[], useExpansion = true): An
 
   const outOfScope = OUT_OF_SCOPE.filter((o) => o.words.some(has)).map((o) => o.kind);
 
+  // "머신 말고 바벨로"처럼 부정된 수식어는 빼고, 요청한 수식어를 찾은 운동이 하나도 만족하지 못하면 불일치
+  const requested = MODIFIERS.filter((m) => {
+    const re = new RegExp(m.word + "\\s*(말고|대신|아니고|없이)");
+    return query.includes(m.word) && !re.test(query);
+  });
+  let variantMismatch: VariantMismatch | null = null;
+  if (requested.length && exercises.length) {
+    const info = (slug: string) => chunks.find((c) => c.exercise === slug && c.section === "overview");
+    const fitsAll = (slug: string) => {
+      const c = info(slug);
+      return requested.every((m) => m.fits(slug, c?.title ?? "", c?.equipmentType));
+    };
+    if (!exercises.some(fitsAll)) {
+      // "덤벨로 하는 스쿼트"처럼 이름이 같은 다른 기구 운동이 도감에 있으면 그 운동으로 바꾼다
+      const strip = (t: string) => compact(t.replace(/\(.*\)/g, "").replace(/바벨|덤벨|머신/g, ""));
+      const base = strip(info(exercises[0])?.title ?? "");
+      const swap = chunks.find(
+        (c) => c.section === "overview" && c.exercise && base.length >= 2 && strip(c.title).includes(base) && fitsAll(c.exercise),
+      );
+      if (swap?.exercise) exercises.splice(0, exercises.length, swap.exercise);
+    }
+    if (!exercises.some(fitsAll)) {
+      const c = info(exercises[0]);
+      variantMismatch = { requested: requested.map((m) => m.word).join("·"), exercise: exercises[0], title: c?.title ?? exercises[0] };
+    }
+  }
+
   return {
     query,
     expandedQuery: useExpansion && expansions.length ? `${query} ${expansions.join(" ")}` : query,
@@ -169,5 +208,6 @@ export function analyze(query: string, chunks: Chunk[], useExpansion = true): An
     sections,
     autoList,
     outOfScope,
+    variantMismatch,
   };
 }

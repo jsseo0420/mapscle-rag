@@ -45,6 +45,16 @@ export function buildRefusal(result: SearchResult): Refusal | null {
         examples: EXAMPLE_QUESTIONS,
       };
     }
+    case "variant": {
+      const v = result.analysis.variantMismatch!;
+      const own = result.ranked.filter((s) => s.chunk.exercise === v.exercise).slice(0, 2);
+      return {
+        title: `도감에는 ${v.requested} 방식이 아니라 ${v.title}만 있어요`,
+        message: `질문하신 ${v.requested} 방식은 도감에 자료가 없어서 지어내지 않을게요. 도감에 있는 ${v.title} 자료를 확인하거나, 그 운동으로 다시 물어봐 주세요.`,
+        nearest: own.map((s) => ({ title: s.chunk.title, sectionKo: s.chunk.sectionKo, url: s.chunk.url })),
+        examples: [`${v.title.replace(/\s*\(.*\)/, "")} 자세 알려 줘`, ...EXAMPLE_QUESTIONS.slice(0, 3)],
+      };
+    }
     case "not-found":
       return {
         title: "아직 도감에 없는 운동이에요",

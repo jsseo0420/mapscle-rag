@@ -54,7 +54,7 @@ export type Scored = {
 export type Decision =
   | { kind: "answer" }
   | { kind: "partial"; outOfScope: OutOfScopeKind[] }
-  | { kind: "refuse"; reason: "out-of-scope" | "pain" | "weak" | "not-found"; outOfScope: OutOfScopeKind[] };
+  | { kind: "refuse"; reason: "out-of-scope" | "pain" | "weak" | "not-found" | "variant"; outOfScope: OutOfScopeKind[] };
 
 export type SearchResult = {
   analysis: Analysis;
@@ -131,6 +131,8 @@ export function search(
   else if (oos.length && !(hasEntity && analysis.sections.length && !analysis.autoList))
     decision = { kind: "refuse", reason: "out-of-scope", outOfScope: oos };
   else if (oos.length) decision = { kind: "partial", outOfScope: oos };
+  // 질문한 기구가 도감 운동과 다르면(바벨 힙쓰러스트 → 도감엔 머신만) 지어내지 않고 안내한다
+  else if (analysis.variantMismatch) decision = { kind: "refuse", reason: "variant", outOfScope: [] };
   else if (!hasEntity && exerciseIntent) decision = { kind: "refuse", reason: "not-found", outOfScope: [] };
   else if (!hasEntity && queryVector && topCos < opts.weakThreshold)
     decision = { kind: "refuse", reason: "weak", outOfScope: [] };
