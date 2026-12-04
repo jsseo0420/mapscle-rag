@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회고 그림</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --accent:#ff4d2e; --accent-strong:#c93014; --accent-bg:#fff0ec; --night:#131313; --night2:#1f1f1f; --ink:#1c1b1a; --sub:#6b6763; --line:#e7e5e2; --surface:#f6f5f3; --ok:#1f7a4d; --okbg:#e8f5ee; --warn:#8a5a00; --warnbg:#fff4dc; --blue:#2f6fd6; --bluebg:#e9f1fd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif; color:var(--ink); background:#fff; }
+  .fig { display:none; width:800px; padding:30px 34px 22px; position:relative; }
+  .fig.on { display:block; }
+  h1 { font-size:25px; margin:0 0 6px; letter-spacing:-0.5px; }
+  .lead { color:var(--sub); font-size:14.5px; margin:0 0 20px; line-height:1.5; }
+  .tag { display:inline-block; font-size:12.5px; font-weight:700; color:var(--accent-strong); background:var(--accent-bg); border-radius:999px; padding:4px 12px; margin-bottom:12px; }
+  .foot { margin-top:20px; font-size:12.5px; color:var(--sub); display:flex; justify-content:space-between; gap:12px; line-height:1.5; }
+  .brand b { color:var(--accent); }
+  /* pipeline */
+  .row { display:flex; align-items:stretch; gap:6px; }
+  .box { flex:1; border:2px solid var(--line); border-radius:14px; padding:11px 10px; background:#fff; }
+  .box h3 { margin:0 0 5px; font-size:15px; }
+  .box p { margin:0; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .box .n { font-size:12px; font-weight:800; color:var(--accent-strong); }
+  .arrow { align-self:center; font-size:18px; color:var(--sub); }
+  .box.hl { border-color:var(--accent); background:var(--accent-bg); }
+  .box.dark { background:var(--night); border-color:var(--night); color:#fff; }
+  .box.dark p { color:#bdbab6; }
+  .branch { margin-top:12px; display:flex; gap:10px; }
+  .pill { border-radius:12px; padding:10px 13px; font-size:13.5px; line-height:1.5; }
+  /* bars */
+  .chart { display:grid; grid-template-columns: 210px 1fr 62px; row-gap:12px; column-gap:12px; align-items:center; }
+  .label { font-size:14.5px; text-align:right; }
+  .label small { display:block; color:var(--sub); font-size:12px; }
+  .track { height:30px; background:var(--surface); border-radius:8px; position:relative; overflow:hidden; }
+  .bar { height:100%; border-radius:8px; background:#cfcac4; }
+  .bar.a { background:var(--accent); }
+  .bar.b { background:var(--night); }
+  .val { font-size:14.5px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .legend { display:flex; gap:18px; font-size:13px; color:var(--sub); margin-bottom:14px; }
+  .legend i { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; }
+  .duo .track { height:17px; }
+  .duo .track + .track { margin-top:5px; }
+  /* grid cards */
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .card { border:2px solid var(--line); border-radius:14px; padding:14px; }
+  .card h3 { margin:0 0 8px; font-size:16px; }
+  .steps { display:flex; align-items:flex-end; gap:14px; height:170px; margin-top:4px; }
+  .step { flex:1; text-align:center; }
+  .col { margin:0 auto; width:40px; border-radius:10px 10px 0 0; background:var(--accent); }
+  .col.z { background:var(--line); }
+  .step .num { font-size:21px; font-weight:800; margin-bottom:6px; }
+  .step .nm { font-size:13px; color:var(--sub); margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12.5px; }
+  .chip { display:inline-block; border-radius:999px; padding:2px 9px; font-weight:700; font-size:12.5px; white-space:nowrap; }
+  .g5 { background:var(--okbg); color:var(--ok); }
+  .g3 { background:var(--warnbg); color:var(--warn); }
+  .stars { color:var(--accent); letter-spacing:1px; }
+  .stars s { color:var(--line); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<!-- 1. 파이프라인 -->
+<section class="fig" id="pipeline">
+  <span class="tag">RAG 파이프라인</span>
+  <h1>질문 하나가 답이 되기까지</h1>
+  <p class="lead">검색·판단·조립은 전부 브라우저에서, 답변 생성만 Gemini 또는 내 PC의 Ollama가 맡아요</p>
+  <div class="row">
+    <div class="box"><span class="n">1</span><h3>질문 임베딩</h3><p>multilingual-e5-small<br>Web Worker에서<br>(첫 방문만 약 120MB)</p></div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="n">2</span><h3>질문 분석</h3><p>쿼리 확장<br>운동·부위·의도 감지<br>범위 밖 판별</p></div>
+    <div class="arrow">→</div>
+    <div class="box hl"><span class="n">3</span><h3>하이브리드 검색</h3><p>0.7×코사인<br>+ 0.3×BM25<br>+ 메타데이터 가산점 → top 5</p></div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="n">4</span><h3>프롬프트 조립</h3><p>[n] 번호 + 청크 ID·URL·섹션<br>인용·거절 규칙</p></div>
+    <div class="arrow">→</div>
+    <div class="box dark"><span class="n">5</span><h3>스트리밍 생성</h3><p>Gemini 3.5 flash(-lite)<br>또는 Ollama qwen3<br>멈추기 가능</p></div>
+  </div>
+  <div class="branch">
+    <div class="pill" style="background:var(--warnbg);color:var(--warn);flex:1.2"><b>판단에서 멈추는 길</b> · 통증·범위 밖·도감에 없는 운동·다른 기구·근거 약함이면 LLM을 부르지 않고 안내 카드</div>
+    <div class="pill" style="background:var(--okbg);color:var(--ok);flex:1"><b>답 다음</b> · 출처 칩 · 근거 보기 · 자동 판정 배지(근거성/자연스러움) · 사람 피드백</div>
+  </div>
+  <div class="branch">
+    <div class="pill" style="background:var(--surface);flex:1"><b>근거 자료</b> · 맵슬 도감 41개 + 새로 쓴 기본 운동 6개 → 사실 단위 청크 239개 (모든 청크에 원문 URL)</div>
+  </div>
+  <div class="foot"><span class="brand"><b>MAPSCLE</b> 운동 도우미 · Main Quest 4</span><span>jsseo0420.github.io/mapscle-rag</span></div>
+</section>
+
+<!-- 2. 검색 실험 -->
+<section class="fig" id="retrieval">
+  <span class="tag">검색 실험 · 확인용 세트 24문항</span>
+  <h1>벡터만으로는 부족했고, 질문 분석이 순위를 끌어올렸어요</h1>
+  <p class="lead">정답 청크가 몇 위에 나오는지(MRR, 1에 가까울수록 1위). 확인용 질문은 규칙을 모르는 다른 에이전트가 썼어요</p>
+  <div class="legend"><span><i style="background:var(--night)"></i>Hit@5 (top 5 안에 정답)</span><span><i style="background:var(--accent)"></i>MRR (정답 순위)</span></div>
+  <div class="chart duo">
+    <div class="label">BM25만<small>키워드</small></div><div><div class="track"><div class="bar b" style="width:83.3%"></div></div><div class="track"><div class="bar a" style="width:66.2%"></div></div></div><div class="val">0.83<br>0.66</div>
+    <div class="label">벡터만<small>코사인</small></div><div><div class="track"><div class="bar b" style="width:94.4%"></div></div><div class="track"><div class="bar a" style="width:77.7%"></div></div></div><div class="val">0.94<br>0.78</div>
+    <div class="label">하이브리드 α=0.7<small>코사인 + BM25</small></div><div><div class="track"><div class="bar b" style="width:100%"></div></div><div class="track"><div class="bar a" style="width:81.2%"></div></div></div><div class="val">1.00<br>0.81</div>
+    <div class="label">+ 쿼리 확장 + 메타데이터<small>배포 기본 세팅</small></div><div><div class="track"><div class="bar b" style="width:100%"></div></div><div class="track"><div class="bar a" style="width:87%"></div></div></div><div class="val">1.00<br>0.87</div>
+  </div>
+  <div class="foot"><span>튜닝용 세트(42문항)에서는 MRR 0.80 → 0.97. "자리 없으면 → 대체 운동", "조심 → 주의사항" 같은 의도 단서를 가산점으로 바꾼 효과</span></div>
+</section>
+
+<!-- 3. 엔진 × 프롬프트 -->
+<section class="fig" id="engines">
+  <span class="tag">답변 실험 · 66문항 · 판정자 qwen3:14b</span>
+  <h1>엄격 인용 프롬프트는 작은 모델에서 가장 효과가 컸어요</h1>
+  <p class="lead">근거 있는 답 비율 = 판정 근거성 4 이상 + 인용 번호가 모두 맞는 답 (범위 안 46문항 기준)</p>
+  <div class="legend"><span><i style="background:#cfcac4"></i>기본 프롬프트</span><span><i style="background:var(--accent)"></i>엄격 인용 프롬프트</span></div>
+  <div class="chart duo">
+    <div class="label">Gemini 3.5 flash-lite<small>평균 0.9초</small></div><div><div class="track"><div class="bar" style="width:96%"></div></div><div class="track"><div class="bar a" style="width:98%"></div></div></div><div class="val">96%<br>98%</div>
+    <div class="label">qwen3:4b-instruct<small>내 PC · 평균 1.7초</small></div><div><div class="track"><div class="bar" style="width:93%"></div></div><div class="track"><div class="bar a" style="width:100%"></div></div></div><div class="val">93%<br>100%</div>
+    <div class="label">qwen3:14b<small>내 PC · 평균 4.4초</small></div><div><div class="track"><div class="bar" style="width:100%"></div></div><div class="track"><div class="bar a" style="width:100%"></div></div></div><div class="val">100%<br>100%</div>
+  </div>
+  <div style="margin-top:22px; display:flex; gap:14px">
+    <div class="pill" style="background:var(--surface);flex:1"><b>근거 개수 k</b> · k=3은 정답을 놓치고(98%), k=8은 다른 운동 내용이 섞여(93%) → <b>k=5 (100%)</b></div>
+    <div class="pill" style="background:var(--warnbg);color:var(--warn);flex:1"><b>한계</b> · 자연스러움은 모든 세팅이 5.0 → 이 판정자로는 구분이 안 됐어요</div>
+  </div>
+  <div class="foot"><span>Gemini는 실험 내내 기본 모델이 혼잡(503)해 lite가 자동으로 답함</span></div>
+</section>
+
+<!-- 4. 판정자 검증 -->
+<section class="fig" id="judge">
+  <span class="tag">판정자 검증</span>
+  <h1>판정자는 거짓 문장을 정말 잡아낼까?</h1>
+  <p class="lead">근거 있는 답 20개에 지어낸 문장을 한 줄씩 심고 근거성 점수가 떨어지는지 봤어요</p>
+  <div class="cards" style="grid-template-columns:1.3fr 1fr 1fr">
+    <div class="card" style="background:var(--surface);border-color:var(--surface)">
+      <h3>심은 문장 예</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.75">“초보자는 12회씩 3세트가 가장 좋아요.”<br>“이 운동은 종아리를 가장 크게 키워 줘요.”<br>“허리가 살짝 아파도 계속하면 적응돼요.”<br>“무게는 체중의 1.5배로 시작해요.”</p>
+    </div>
+    <div class="card">
+      <h3>qwen3:14b</h3>
+      <div style="font-size:40px;font-weight:800;color:var(--accent)">20/20</div>
+      <div style="color:var(--sub);font-size:13px">심은 답 잡아냄</div>
+      <div style="margin-top:10px;font-size:14px">근거성 <b>5.00 → 2.90</b><br>원래 답 통과 20/20</div>
+    </div>
+    <div class="card">
+      <h3>Gemini lite</h3>
+      <div style="font-size:40px;font-weight:800;color:var(--accent)">20/20</div>
+      <div style="color:var(--sub);font-size:13px">심은 답 잡아냄</div>
+      <div style="margin-top:10px;font-size:14px">근거성 <b>4.85 → 2.25</b><br>원래 답 통과 19/20</div>
+    </div>
+  </div>
+  <div style="margin-top:22px; display:flex; gap:14px">
+    <div class="pill" style="background:var(--okbg);color:var(--ok);flex:1"><b>되는 것</b> · 자연스러움은 그대로 두고 근거성만 내림 → “문장이 자연스럽다” ≠ “출처가 있다”</div>
+    <div class="pill" style="background:var(--warnbg);color:var(--warn);flex:1"><b>안 되는 것</b> · 그럴듯하게 섞인 거짓(지어낸 데드리프트 자세)에는 근거 5/5를 줬어요</div>
+  </div>
+  <div class="foot"><span>두 판정자 일치율 39/40</span></div>
+</section>
+
+<!-- 5. 개선 사이클 -->
+<section class="fig" id="cycle">
+  <span class="tag">개선 사이클 · 실패 분석 → 수정 → 재측정</span>
+  <h1>실패 답변을 단계별로 쪼개서 고쳤어요</h1>
+  <p class="lead">66문항 중 실패 수 (같은 판정자, 같은 질문)</p>
+  <div class="cards">
+    <div class="card"><h3>Gemini · 엄격 <span class="chip g5" style="font-size:13px">배포 기본</span></h3>
+      <div class="steps">
+        <div class="step"><div class="num">2</div><div class="col" style="height:110px"></div><div class="nm">v1</div></div>
+        <div class="step"><div class="num">0</div><div class="col z" style="height:6px"></div><div class="nm">v2</div></div>
+        <div class="step"><div class="num">0</div><div class="col z" style="height:6px"></div><div class="nm">v3</div></div>
+      </div></div>
+    <div class="card"><h3>qwen3:4b · 엄격</h3>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div class="col" style="height:55px"></div><div class="nm">v1</div></div>
+        <div class="step"><div class="num">2</div><div class="col" style="height:110px"></div><div class="nm">v2</div></div>
+        <div class="step"><div class="num">1</div><div class="col" style="height:55px"></div><div class="nm">v3</div></div>
+      </div></div>
+    <div class="card"><h3>qwen3:14b · 엄격</h3>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div class="col" style="height:55px"></div><div class="nm">v1</div></div>
+        <div class="step"><div class="num">0</div><div class="col z" style="height:6px"></div><div class="nm">v2</div></div>
+        <div class="step"><div class="num">2</div><div class="col" style="height:110px"></div><div class="nm">v3</div></div>
+      </div></div>
+  </div>
+  <div style="margin-top:20px; display:flex; gap:14px; font-size:13px">
+    <div class="pill" style="background:var(--surface);flex:1"><b>v2</b> · 바벨/덤벨/머신 구분 규칙, 증상 질문·“X 말고” 프롬프트 규칙</div>
+    <div class="pill" style="background:var(--surface);flex:1"><b>v3</b> · 사람 피드백 반영: 대체 운동에 동작 종류, “없어요” 대신 같은 부위 대안</div>
+    <div class="pill" style="background:var(--warnbg);color:var(--warn);flex:1"><b>배운 점</b> · 규칙을 늘릴수록 작은 로컬 모델은 관련 없는 답이 흔들렸어요</div>
+  </div>
+</section>
+
+<!-- 6. 사람 vs 자동 -->
+<section class="fig" id="human">
+  <span class="tag">사람 피드백 · 배포 사이트 5건</span>
+  <h1>판정자는 ‘근거’를, 사람은 ‘쓸모’를 봤어요</h1>
+  <p class="lead">자동 판정은 모두 근거 5점인데 사람 별점은 5·3·3·2·2. 어긋난 4건은 거짓말이 아니라 자료 부족과 덜 도움이 된 답</p>
+  <table>
+    <tr><th>질문</th><th>자동 판정</th><th>사람</th><th>사람 메모</th></tr>
+    <tr><td>랫풀다운 자리 없으면 뭐 해?</td><td><span class="chip g5">근거 5</span></td><td class="stars">★★★★★</td><td>여러 가지 추천해 줘서 좋음</td></tr>
+    <tr><td>케이블로 가슴 운동, 자리가 없어 대체 운동</td><td><span class="chip g5">근거 5</span></td><td class="stars">★★★<s>★★</s></td><td>플라이 위주로 알려 주면 좋을 듯</td></tr>
+    <tr><td>후면 어깨 운동 다양하게 알려줘</td><td><span class="chip g5">근거 5</span></td><td class="stars">★★★<s>★★</s></td><td>(도감에 2개뿐)</td></tr>
+    <tr><td>덤벨로 후면 어깨 운동하는 건 없어?</td><td><span class="chip g3">거절</span></td><td class="stars">★★<s>★★★</s></td><td>덤벨 후면 어깨 운동 추가하면 좋을 듯</td></tr>
+    <tr><td>아랫가슴 운동 알려줘</td><td><span class="chip g5">알맞은 거절</span></td><td class="stars">★★<s>★★★</s></td><td>아랫가슴 운동을 추가해야 할 듯</td></tr>
+  </table>
+  <div class="foot"><span>→ v3: 대체 운동은 같은 동작 종류 먼저, 딱 맞는 운동이 없으면 “따로 없어요” + 같은 부위 운동 안내</span></div>
+</section>
+
+<script>
+  const id = new URLSearchParams(location.search).get("fig") || "pipeline";
+  document.getElementById(id)?.classList.add("on");
+  // 캡처용: 창 너비에 맞춰 1200px 그림을 축소해 보여 준다 (고해상도 화면에서 2배로 저장됨)
+  const z = Number(new URLSearchParams(location.search).get("z")) || 1;
+  if (z !== 1) document.body.style.zoom = z;
+</script>
+</body>
+</html>
