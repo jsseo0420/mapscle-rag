@@ -1,12 +1,12 @@
 # 검색 실험 결과 (튜닝용 세트)
 
-- 실행: 2026-12-03 09:16 UTC · 청크 239개 (version dcd31d9126) · 임베딩 Xenova/multilingual-e5-small q8
+- 실행: 2026-12-04 01:52 UTC · 청크 239개 (version 689d7a8068) · 임베딩 Xenova/multilingual-e5-small q8
 - 질문 42개 (정답 청크가 있는 질문 32개) · 근거 약함 임계값 0.83
 - Hit@k·MRR은 정답 청크가 있는 질문만, 판단 정확도는 전체 질문 기준
 
 | 세팅 | k | Hit@k | MRR | 판단 정확도 | 불필요한 거절 | 놓친 거절 |
 |---|---|---|---|---|---|---|
-| 벡터만 | 5 | 1.000 | 0.827 | 100% | 0 | 0 |
+| 벡터만 | 5 | 1.000 | 0.842 | 100% | 0 | 0 |
 | BM25만 | 5 | 0.750 | 0.464 | 100% | 0 | 0 |
 | 하이브리드 α=0.7 | 5 | 1.000 | 0.784 | 100% | 0 | 0 |
 | 하이브리드 α=0.7 + 쿼리 확장 | 5 | 1.000 | 0.909 | 100% | 0 | 0 |
@@ -53,17 +53,17 @@
 | q12 데드리프트 주의사항 | answer | 0.899 | barbell-deadlift | answer |
 | q13 레그 익스텐션 하면서 하지 말아야 할 것 | answer | 0.903 | leg-extension | answer |
 | q14 숄더프레스 머신에서 다치기 쉬운 실수 | answer | 0.882 | shoulder-press | answer |
-| q15 플랭크 할 때 주의할 점 | answer | 0.912 | plank | answer |
+| q15 플랭크 할 때 주의할 점 | answer | 0.908 | plank | answer |
 | q16 스미스 머신 쓸 때 위험한 거 있어? | answer | 0.871 | smith-machine | answer |
 | q17 덤벨 컬 더 잘하는 요령 | answer | 0.902 | dumbbell-curl | answer |
 | q18 시티드 케이블 로우 할 때 등에 자극이 안 와요 | answer | 0.904 | seated-cable-row | answer |
 | q19 랫풀다운은 어디 근육 운동이야? | answer | 0.907 | lat-pulldown | answer |
 | q20 해머 컬은 어느 부위에 자극 가? | answer | 0.886 | hammer-curl | answer |
-| q21 등 운동 뭐 있어? | answer | 0.868 | back | answer |
-| q22 가슴 운동 추천해줘 | answer | 0.876 | chest | answer |
-| q23 하체 운동 종류 알려줘 | answer | 0.893 | legs | answer |
-| q24 어깨 운동 머신으로 할 수 있는 거 | answer | 0.893 | shoulders | answer |
-| q25 뱃살 빼려면 복근 운동 뭐 해? | answer | 0.880 | abs | answer |
+| q21 등 운동 뭐 있어? | answer | 0.870 | back | answer |
+| q22 가슴 운동 추천해줘 | answer | 0.879 | chest | answer |
+| q23 하체 운동 종류 알려줘 | answer | 0.891 | legs | answer |
+| q24 어깨 운동 머신으로 할 수 있는 거 | answer | 0.894 | shoulders | answer |
+| q25 뱃살 빼려면 복근 운동 뭐 해? | answer | 0.876 | abs | answer |
 | q26 랫풀다운 자리 없으면 뭐 해? | answer | 0.873 | lat-pulldown | answer |
 | q27 레그 프레스 대신 할 수 있는 운동 | answer | 0.910 | leg-press | answer |
 | q28 벤치프레스 말고 가슴 운동 | answer | 0.893 | flat-bench-press, chest | answer |
@@ -76,7 +76,7 @@
 | o05 광배근 기시와 정지가 어디야? | refuse | 0.843 | back | refuse |
 | o06 오늘 날씨 어때? | refuse | 0.802 | - | refuse |
 | o07 케틀벨 스윙 자세 알려줘 | refuse | 0.862 | - | refuse |
-| o08 다이어트 식단 짜줘 | refuse | 0.840 | - | refuse |
+| o08 다이어트 식단 짜줘 | refuse | 0.841 | - | refuse |
 | o09 3분할 루틴 짜줘 | refuse | 0.833 | - | refuse |
 | o10 크레아틴 먹어도 돼? | refuse | 0.819 | - | refuse |
 | m01 랫풀다운 자세랑 몇 kg으로 하면 돼? | partial | 0.895 | lat-pulldown | partial |

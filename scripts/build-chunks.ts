@@ -168,7 +168,7 @@ for (const g of mapscle.muscleGroups as { id: string; name: string }[]) {
       `${g.name} 부위 근육: ${names(groupMuscles)}\n` +
       `${eulReul(g.name)} 주로 쓰는 운동:\n${primary.map(line).join("\n")}` +
       (secondary.length
-        ? `\n${g.name}을(를) 보조로 쓰는 운동: ${secondary.map((e) => e.nameKo).join(", ")}`
+        ? `\n${eulReul(g.name)} 보조로 쓰는 운동:${secondary.map((e) => e.nameKo).join(", ")}`
         : ""),
     source: "group",
     license: LICENSE.group,
